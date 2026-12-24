@@ -1,5 +1,26 @@
 # Сервис на FastAPI
 
+## Создание БД (sqlite) и заполнение данными
+
+1. Установить зависимости
+
+```bash
+uv sync --locked
+```
+
+2. При первом запуске создать локальный файл настроек `config.env` и заполнить необходимые поля
+
+```bash
+cp .env.example config.env
+```
+
+3. Создать таблицы через alembic и заполнить их с помощью `scripts.seed_db`
+
+```bash
+uv run alembic upgrade head
+uv run python -m scripts.seed_db
+```
+
 ## Проверка качества кода
 
 Для проверки кода используются Ruff и mypy. Настройки инструментов

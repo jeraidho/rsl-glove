@@ -1,3 +1,4 @@
+from pydantic import SecretStr
 from pydantic_settings import BaseSettings, SettingsConfigDict
 
 
@@ -8,6 +9,9 @@ class Settings(BaseSettings):
     )
 
     database_url: str
+
+    admin_username: str = "admin"
+    admin_password: SecretStr | None = None
 
 
 settings = Settings()
