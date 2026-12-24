@@ -6,6 +6,9 @@ app = FastAPI(
     title="Sign Language Physical Recognition Research API",
     description="Сервис для оценки модели распознавания жестового языка с датчиков",
     version="0.1.0",
+    swagger_ui_parameters={
+        "defaultModelsExpandDepth": -1,  # скрыла
+    },
 )
 
 app.include_router(system.router)
