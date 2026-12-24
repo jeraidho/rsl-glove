@@ -1,5 +1,6 @@
 from pwdlib import PasswordHash
 from pwdlib.hashers.argon2 import Argon2Hasher
+from sqlalchemy import select
 
 from app.config import settings
 from app.db.models import Experiment, Metric, Model, User
@@ -8,6 +9,8 @@ from app.db.session import SessionFactory
 
 def seed() -> None:
     with SessionFactory.begin() as session:
+        if session.scalar(select(Model.id).limit(1)) is not None:
+            return
         models = {
             "logreg_21": Model(
                 name="logreg_21",
