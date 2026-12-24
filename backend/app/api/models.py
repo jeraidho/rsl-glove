@@ -11,14 +11,14 @@ from app.services.comparison import compare
 router = APIRouter(tags=["models"])
 
 
-@router.get("/models")
+@router.get("/models", summary="Получить все сохраненные модели")
 def models(
     db: Annotated[Session, Depends(get_db)],
 ) -> list[ModelInfo]:
     return MLRepository(db).models()
 
 
-@router.get("/models/compare")
+@router.get("/models/compare", summary="Сравнить модели по метрикам")
 def compare_models(
     db: Annotated[Session, Depends(get_db)],
     metric: MetricName = "macro_f1",
@@ -43,6 +43,7 @@ def compare_models(
 @router.get(
     "/models/{id}",
     responses={404: {"model": ErrorResponse}},
+    summary="Получить информацию о модели по id",
 )
 def model_info(
     id: Annotated[int, Path(gt=0)],
