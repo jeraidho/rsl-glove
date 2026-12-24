@@ -5,12 +5,12 @@ router = APIRouter(tags=["system"])
 
 
 @router.get("/health", response_model=HealthResponse)
-async def health() -> HealthResponse:
+def health() -> HealthResponse:
     return HealthResponse(status="ok")
 
 
 @router.get("/info", response_model=InfoResponse)
-async def info() -> InfoResponse:
+def info() -> InfoResponse:
     return InfoResponse(
         name="Распознавание жестового языка по данным сенсорной перчатки (Research-трек)",
         version="0.1.0",
