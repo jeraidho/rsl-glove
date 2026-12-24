@@ -29,16 +29,16 @@ class User(Base):
 
 class Model(Base):
     __tablename__ = "models"
-    __table_args__ = {
+    __table_args__ = (
         CheckConstraint(
             "NOT inference_enabled OR weights_path is NOT NULL",
             name="ck_models_weights",
         ),
         UniqueConstraint("name", "version", name="uk_model_version"),
-    }
+    )
 
     id: Mapped[int] = mapped_column(primary_key=True)
-    name: Mapped[str] = mapped_column(String(50), unique=True)
+    name: Mapped[str] = mapped_column(String(50))
     version: Mapped[str] = mapped_column(String(20))
     architecture: Mapped[str] = mapped_column(String(50))
     inference_enabled: Mapped[bool] = mapped_column(default=False)
@@ -54,7 +54,7 @@ class Experiment(Base):
     dataset_version: Mapped[str] = mapped_column(String(20))
     status: Mapped[str] = mapped_column(String(20))
     config: Mapped[dict[str, Any]] = mapped_column(type_=JSON)
-    datetime: Mapped[datetime] = mapped_column(
+    created_at: Mapped[datetime] = mapped_column(
         DateTime(timezone=True), server_default=func.now()
     )
 
