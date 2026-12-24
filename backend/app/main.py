@@ -1,10 +1,11 @@
 from fastapi import FastAPI
-from app.api import system, auth, experiments_read, experiments_write, forward, models
+
+from app.api import auth, experiments_read, experiments_write, forward, models, system
 
 app = FastAPI(
     title="Sign Language Physical Recognition Research API",
     description="Сервис для оценки модели распознавания жестового языка с датчиков",
-    version="0.1.0"
+    version="0.1.0",
 )
 
 app.include_router(system.router)

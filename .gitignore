@@ -57,3 +57,6 @@ Thumbs.db
 /backend/research.db-shm
 
 !/backend/.env.example
+
+/backend/.mypy_cache
+/backend/.ruff_cache
