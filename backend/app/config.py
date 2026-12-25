@@ -13,5 +13,8 @@ class Settings(BaseSettings):
     admin_username: str = "admin"
     admin_password: SecretStr | None = None
 
+    jwt_secret_key: SecretStr
+    jwt_access_token_expire_minutes: int = 30
+
 
 settings = Settings()
