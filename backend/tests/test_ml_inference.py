@@ -20,6 +20,7 @@ from app.services.inference import BACKEND, ModelStore
 @pytest.fixture
 def client(monkeypatch: pytest.MonkeyPatch) -> Iterator[TestClient]:
     monkeypatch.setenv("DATABASE_URL", "sqlite://")
+    monkeypatch.setenv("JWT_SECRET_KEY", "test-only-secret-key-at-least-32-bytes")
 
     from app.api import forward, models
     from app.db.session import get_db
